@@ -1,0 +1,24 @@
+﻿slide,assunto_do_original,checkpoint_do_conteudo,orientacao_para_revisao_futura
+1,Programação Orientada a Objetos,fa323dca437853cdd6cd64c1f1c682298dd88ecb,Preservar a abertura e datar o recorte apresentado.
+2,O problema que a POO resolve,fa323dca437853cdd6cd64c1f1c682298dd88ecb,Acrescentar a decisão de elegibilidade na entrada e a reserva como estado.
+3,Abstração: o contrato de Veiculo,fa323dca437853cdd6cd64c1f1c682298dd88ecb,Complementar com motorização independente do contrato tarifário.
+4,"Herança: três veículos, um método",fa323dca437853cdd6cd64c1f1c682298dd88ecb,Manter tarifas e acrescentar exemplo de carro elétrico.
+5,Cliente: a especialização solicitada,fa323dca437853cdd6cd64c1f1c682298dd88ecb,"Distinguir categoria vigente, autorização de uso e categoria histórica."
+6,Polimorfismo: dois contratos cooperam,fa323dca437853cdd6cd64c1f1c682298dd88ecb,Preservar os dois despachos da cobrança; acrescentar o terceiro na seleção da vaga.
+7,Encapsulamento: a vaga protege seu estado,fa323dca437853cdd6cd64c1f1c682298dd88ecb,"Acrescentar reserva, consumo da reserva e proteção em vagas especializadas."
+8,Composição e associação: objetos cooperam,fa323dca437853cdd6cd64c1f1c682298dd88ecb,Atualizar a multiplicidade para 200 e mostrar a composição de Carregador.
+9,Pagamento não é saída,fa323dca437853cdd6cd64c1f1c682298dd88ecb,Preservar a distinção financeira e acrescentar a reserva ao ciclo físico.
+10,"Estadia 22: o código produz R$ 6,13",fa323dca437853cdd6cd64c1f1c682298dd88ecb,Manter a fixture preparar_p0 e declarar distribuição histórica de dez vagas.
+11,Repository: salvar e reconstruir objetos,fa323dca437853cdd6cd64c1f1c682298dd88ecb,Acrescentar campos opcionais e migração com identidade preservada.
+12,Testes verificam os contratos dos objetos,fa323dca437853cdd6cd64c1f1c682298dd88ecb,Tratar os testes exibidos como exemplos históricos; consultar a matriz de 213.
+13,ViewModel: dados tornam-se informação,fa323dca437853cdd6cd64c1f1c682298dd88ecb,Atualizar percentuais e apresentar PaginaVagas.
+14,ConsultasPessoais: cada titular tem sua visão,fa323dca437853cdd6cd64c1f1c682298dd88ecb,"Acrescentar frota, reserva e compras ao escopo pessoal."
+15,ControleTema: POO no navegador,fa323dca437853cdd6cd64c1f1c682298dd88ecb,Preservar estado privado e reação ao sistema.
+16,ControleSubmissao: estado privado em ação,fa323dca437853cdd6cd64c1f1c682298dd88ecb,Preservar exemplo por formulário.
+17,Do template ao objeto JavaScript,fa323dca437853cdd6cd64c1f1c682298dd88ecb,Preservar distinção entre macro Jinja e objeto JavaScript.
+18,Alternância de ambientes: um contexto autorizado,fa323dca437853cdd6cd64c1f1c682298dd88ecb,Acrescentar escolha já no login e destinação pessoal validada.
+19,Uma requisição: do objeto à tela,fa323dca437853cdd6cd64c1f1c682298dd88ecb,Conservar o exemplo histórico; ligar o novo mapa a seu ViewModel.
+20,Como o MOVE foi testado,fa323dca437853cdd6cd64c1f1c682298dd88ecb,"Situar indicadores de cobertura, carga e mutação em fa323dc."
+21,O teste encontra o defeito real,fa323dca437853cdd6cd64c1f1c682298dd88ecb,Manter os três defeitos como resultados da campanha histórica.
+22,Evidências de qualidade e compatibilidade,fa323dca437853cdd6cd64c1f1c682298dd88ecb,Citar nova execução de dez jobs e 213 métodos em cada.
+23,Obrigado.,fa323dca437853cdd6cd64c1f1c682298dd88ecb,Preservar o encerramento e usar a seleção nova como material adicional.

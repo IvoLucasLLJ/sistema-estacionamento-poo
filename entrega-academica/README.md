@@ -1,6 +1,12 @@
 # MOVE — Materiais para avaliação acadêmica
 
-O relatório de 25 páginas, o atlas de 17 diagramas, a apresentação de 23 slides e suas capturas documentam o [checkpoint funcional original](https://github.com/IvoLucasLLJ/sistema-estacionamento-poo/commit/fa323dca437853cdd6cd64c1f1c682298dd88ecb).
+## Documentação definitiva do MOVE 2.0
+
+O [índice da edição definitiva](revisao-move-2/README.md) reúne o [relatório de 25 páginas](revisao-move-2/relatorio-definitivo/MOVE_2_Relatorio_Definitivo.pdf), o [manual de 33 páginas](revisao-move-2/manual-definitivo/MOVE_2_Manual_Definitivo.pdf), o [Atlas de 28 pranchas](revisao-move-2/atlas/index.html) e a [síntese das contribuições adicionais](revisao-move-2/MOVE_2_0_Contribuicoes_Adicionais.pdf). O produto aprovado tem 200 vagas. Os mesmos 213 testes passaram nas dez configurações da matriz. [Checkpoint funcional](https://github.com/IvoLucasLLJ/sistema-estacionamento-poo/tree/fcbc6f817ae78c8c298d620b75374e13080bd3fe) · [Integração contínua](https://github.com/IvoLucasLLJ/sistema-estacionamento-poo/actions/runs/45880813178)
+
+## Acervo histórico
+
+O relatório histórico de 25 páginas, o atlas de 17 diagramas, a apresentação de 23 slides e suas capturas documentam o [checkpoint funcional original](https://github.com/IvoLucasLLJ/sistema-estacionamento-poo/commit/fa323dca437853cdd6cd64c1f1c682298dd88ecb).
 
 ## Ampliações posteriores
 
@@ -8,9 +14,9 @@ O relatório de 25 páginas, o atlas de 17 diagramas, a apresentação de 23 sli
 |---|---|
 | [Evolução do portal Cliente em PDF](evolucao-portal-cliente/MOVE_Relatorio_Evolucao_Cliente.pdf) · [Texto editável](evolucao-portal-cliente/relatorio.md) | Cadastro de múltiplos veículos, reservas e cancelamentos, compras simuladas e preservação da categoria da estadia original. |
 | [Adendo MOVE 2.0](../docs/move-2/ADENDO.md) · [Capturas da aplicação](../docs/move-2/capturas/) | Distribuição das 200 vagas, UML do núcleo ampliado, elegibilidade, equipamentos, destinação VIP e roteiro integrado. |
-| [Manual de execução](../docs/inicializacao-10a2.md) | Instalação pelos quatro inicializadores e escolha entre a demonstração inicial e o cenário de vagas inteligentes. |
+| [Guia histórico de inicialização](../docs/inicializacao-10a2.md) | Instalação pelos quatro inicializadores e escolha entre a demonstração inicial e o cenário de vagas inteligentes. |
 
-## Relatório, arquitetura e rastreabilidade
+## Relatório, arquitetura e rastreabilidade de fa323dc
 
 | Material | Arquivos | Finalidade |
 |---|---|---|
@@ -21,7 +27,7 @@ O relatório de 25 páginas, o atlas de 17 diagramas, a apresentação de 23 sli
 | Fontes e evidências | [Inventário](10B1/fontes-e-evidencias.md) · [Figuras do relatório](10B1/evidencias/) · [Base de fontes para a 10B.2](10B1/base-de-fontes-10B2.md) | Conferir a procedência do material, os registros da campanha de qualidade e as referências para pesquisa. |
 | Guia da etapa 10B.1 | [Orientações de leitura e edição](10B1/LEIA-ME.md) | Consultar o escopo, a organização dos arquivos e os limites das evidências. |
 
-## Apresentação e imagens
+## Apresentação e imagens de fa323dc
 
 | Material | Arquivos | Finalidade |
 |---|---|---|

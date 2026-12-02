@@ -1,0 +1,23 @@
+@startuml
+' 19 · Estados operacionais da vaga
+' Uma reserva deixa de contar como livre. O pagamento mantém a ocupação até a conclusão. A ocupação legada admite retirada pelo fluxo próprio.
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 15
+skinparam backgroundColor #FFFFFF
+skinparam classAttributeIconSize 0
+skinparam ClassBackgroundColor #F3F6F7
+skinparam ParticipantBackgroundColor #F3F6F7
+skinparam ArrowColor #384E59
+state Livre
+state Reservada
+state Ocupada
+[*] --> Livre
+Livre --> Reservada : reservar / titular e placa
+Reservada --> Livre : cancelar_reserva / ID original
+Reservada --> Ocupada : ocupar / consumir reserva elegível
+Livre --> Ocupada : ocupar / validar uso
+Ocupada --> Ocupada : confirmar pagamento da estadia
+Ocupada --> Livre : liberar / saída autorizada
+@enduml

@@ -1,0 +1,38 @@
+@startuml
+' 27 · Três contratos em uma utilização
+' Uma restrição interrompe a entrada. Após a ocupação, uma consulta posterior à estadia aciona o cálculo da tarifa do veículo e o da cobrança pela categoria do cliente.
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 15
+skinparam backgroundColor #FFFFFF
+skinparam classAttributeIconSize 0
+skinparam ClassBackgroundColor #F3F6F7
+skinparam ParticipantBackgroundColor #F3F6F7
+skinparam ArrowColor #384E59
+autonumber
+participant Estacionamento as E
+participant "vaga : Vaga" as V
+participant "objeto : Estadia" as T
+participant "veiculo : Veiculo" as A
+participant "cliente : Cliente" as C
+hide footbox
+E -> V : validar_uso(contexto)
+V -> V : restricao(contexto)
+alt há motivo de restrição
+    V --> E : ValueError(motivo)
+    note over E,V : A entrada é interrompida.
+else uso permitido
+    V --> E : validação concluída
+    note over E,V : Em vaga protegida, a entrada também exige presença confirmada.
+    E -> V : ocupar(veiculo, estadia=estadia, contexto=contexto)
+    V -> V : validar_uso(contexto) novamente
+    E -> E : registrar estadia ativa e evento de entrada
+    ... consulta posterior da mesma estadia ...
+    E -> T : consultar_cobranca(horas)
+    T -> A : calcular_tarifa(horas)
+    A --> T : base
+    T -> C : calcular_cobranca(base)
+    C --> T : devido
+    T --> E : Cobranca com valor_centavos
+end
+@enduml

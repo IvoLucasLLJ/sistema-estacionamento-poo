@@ -1,0 +1,31 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 15
+skinparam backgroundColor #FFFFFF
+skinparam classAttributeIconSize 0
+skinparam ClassBackgroundColor #F3F6F7
+skinparam ParticipantBackgroundColor #F3F6F7
+skinparam ArrowColor #384E59
+class VagaEletrica {
+ restricao(contexto)
+ carregador
+}
+class Carregador {
+ _disponivel
+ definir_disponibilidade(disponivel)
+}
+abstract class Veiculo {
+ _motorizacao
+ motorizacao
+}
+class ContextoUso
+VagaEletrica "1" *-- "1" Carregador
+VagaEletrica ..> ContextoUso : avalia
+ContextoUso --> "1" Veiculo
+note bottom of Veiculo
+eletrica e plugin permitem solicitar recarga.
+convencional e desconhecida impedem a oferta.
+end note
+@enduml

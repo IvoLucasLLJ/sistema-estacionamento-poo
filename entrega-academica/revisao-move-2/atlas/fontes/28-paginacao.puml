@@ -1,0 +1,33 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 15
+skinparam backgroundColor #FFFFFF
+skinparam classAttributeIconSize 0
+skinparam ClassBackgroundColor #F3F6F7
+skinparam ParticipantBackgroundColor #F3F6F7
+skinparam ArrowColor #384E59
+class PaginaVagas {
+ vagas : list
+ quantidade : int
+ pagina : int
+ paginas : int
+ setores : tuple
+ {static} filtrar(vagas, filtros)
+}
+class OcupacaoViewModel {
+ livres : int
+ ocupadas : int
+ total : int
+ {static} da_consulta(dados)
+ reservadas
+ percentual
+ percentual_indisponivel
+}
+class "Rotas Flask" as R <<módulos>>
+class EstacionamentoService
+R ..> EstacionamentoService : consulta o domínio
+R ..> PaginaVagas : mapa e filtros
+R ..> OcupacaoViewModel : indicadores
+@enduml

@@ -1,0 +1,74 @@
+@startuml
+' 06 · Atores e casos de uso
+' Na Gestão, o operador consulta o mapa de vagas e gera relatórios de ocupação e faturamento. No Cliente, o titular cadastra veículos, reserva vagas e compra mudanças de categoria.
+!pragma layout smetana
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam roundcorner 5
+skinparam ArrowColor #364854
+skinparam rectangleBorderColor transparent
+skinparam rectangleBackgroundColor transparent
+rectangle L [
+{{
+!pragma layout smetana
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam roundcorner 5
+skinparam ArrowColor #364854
+left to right direction
+actor "Operador de Gestão" as Op
+rectangle "MOVE · Gestão" as adm {
+  usecase "Manter cadastros e vínculos" as U1
+  usecase "Registrar entrada e saída" as U2
+  usecase "Consultar cobrança e confirmar\npagamento simulado" as U3
+  usecase "Conferir autorização e equipamento" as U10
+  usecase "Consultar mapa de vagas" as U11
+  usecase "Gerar relatórios de ocupação\ne faturamento" as U12
+}
+Op --> U11
+Op --> U12
+Op --> U10
+Op --> U1
+Op --> U2
+Op --> U3
+}}
+]
+rectangle R [
+{{
+!pragma layout smetana
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam roundcorner 5
+skinparam ArrowColor #364854
+left to right direction
+actor Cliente as Cli
+actor "Master Demo" as Master
+actor Visitante
+rectangle "MOVE · Cliente e acesso" as pes {
+  usecase "Consultar veículos, utilizações\ne comprovantes próprios" as U4
+  usecase "Reservar, cancelar e consultar\ndisponibilidade" as U5
+  usecase "Cadastrar veículos próprios" as U8
+  usecase "Comprar mudança de categoria" as U9
+  usecase "Alternar contexto autorizado" as U6
+  usecase "Criar conta pessoal Comum" as U7
+}
+Cli --> U8
+Cli --> U9
+Cli --> U4
+Cli --> U5
+Master --> U6
+Visitante --> U7
+legend bottom
+  Master Demo acessa a Gestão e o
+  portal pessoal da titular fictícia Lia Vale.
+endlegend
+}}
+]
+L -[hidden]right-> R
+@enduml

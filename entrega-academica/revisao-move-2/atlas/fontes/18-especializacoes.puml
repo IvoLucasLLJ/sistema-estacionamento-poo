@@ -1,0 +1,48 @@
+@startuml
+' 18 · Especializações das vagas
+' Na distribuição padrão, Vaga tem 116 instâncias diretas e VagaEletrica tem 60. As quatro subclasses de VagaProtegida respondem pelas 24 vagas protegidas.
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 15
+skinparam backgroundColor #FFFFFF
+skinparam classAttributeIconSize 0
+skinparam ClassBackgroundColor #F3F6F7
+skinparam ParticipantBackgroundColor #F3F6F7
+skinparam ArrowColor #384E59
+hide empty members
+class Vaga {
+ restricao(contexto)
+ validar_uso(contexto)
+}
+class ReservaVaga <<imutável>> {
+ identificador : int
+ cliente_id : str
+ placa : str
+ vip : bool
+ autorizacao_id : int | None
+}
+Vaga --> "0..1" ReservaVaga : reserva
+class VagaEletrica {
+ restricao(contexto)
+}
+class VagaProtegida {
+ restricao(contexto)
+}
+class VagaPCD
+class VagaIdoso
+class VagaAdicional
+class VagaFamilia
+Vaga <|-- VagaEletrica
+Vaga <|-- VagaProtegida
+VagaProtegida <|-- VagaPCD
+VagaProtegida <|-- VagaIdoso
+VagaProtegida <|-- VagaAdicional
+VagaProtegida <|-- VagaFamilia
+note top of Vaga : 116 vagas comuns\n(instâncias diretas de Vaga)
+note top of VagaEletrica : 60 vagas elétricas
+note right of VagaProtegida
+  24 vagas protegidas na distribuição padrão
+  4 PcD · 10 de idosos · 4 adicionais · 6 de família
+end note
+@enduml

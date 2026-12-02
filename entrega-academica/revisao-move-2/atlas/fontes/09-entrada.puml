@@ -1,0 +1,39 @@
+@startuml
+' 09 · Entrada identificada
+' A entrada pode comparar a revisão com a reserva atual e exigir presença do beneficiário.
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 15
+skinparam shadowing false
+skinparam roundcorner 5
+skinparam monochrome false
+skinparam ArrowColor #364854
+skinparam ClassBackgroundColor #F3F6F7
+skinparam ClassBorderColor #526873
+skinparam stereotypeFontColor #324B54
+skinparam classAttributeIconSize 0
+skinparam ParticipantBackgroundColor #EEF3F3
+skinparam SequenceLifeLineBorderColor #788A92
+skinparam maxMessageSize 340
+hide footbox
+skinparam sequenceMessageAlign left
+autonumber
+actor Gestão
+participant EstacionamentoService as S
+participant Controller as C
+participant Estacionamento as E
+participant Vaga as V
+participant Estadia as T
+Gestão -> S : via rota, iniciar_estadia(placa, vaga, cliente_id, beneficiario_presente=...)
+S -> S : comparar expectativa_uso quando fornecida
+S -> C : iniciar_estadia(placa, vaga, cliente_id, beneficiario_presente=...)
+C -> E : iniciar_estadia(placa, vaga, cliente_id, beneficiario_presente=...)
+E -> E : validar titular, placa e vaga
+E -> T : instanciar com id, veículo, cliente, vaga e horário
+E -> V : validar_uso(contexto)
+E -> E : exigir presença em vaga protegida
+E -> V : ocupar(veiculo, estadia=estadia, contexto=contexto)
+E -> E : guardar estadia ativa e evento entrada_cliente
+S -> C : salvar()
+S --> Gestão : dados persistidos via rota
+@enduml

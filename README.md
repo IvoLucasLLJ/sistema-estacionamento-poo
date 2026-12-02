@@ -2,6 +2,12 @@
 
 Projeto acadêmico de POO em Python com aplicação web Flask, interface de terminal e persistência JSON.
 
+## Versão aprovada para avaliação
+
+O MOVE 2.0 utiliza **200 vagas**, organizadas em dez setores. O professor pode começar pelo manual e acompanhar no Atlas como os objetos decidem a elegibilidade e a cobrança. [Documentação definitiva](entrega-academica/revisao-move-2/README.md)
+
+O checkpoint `fcbc6f817ae78c8c298d620b75374e13080bd3fe` passou nos **213 testes em cada uma das dez configurações**. A matriz combinou Python 3.12 e 3.14 com Ubuntu x64, Ubuntu ARM64, Windows Server 2025 x64, macOS Intel e macOS Apple Silicon. [Código aprovado](https://github.com/IvoLucasLLJ/sistema-estacionamento-poo/tree/fcbc6f817ae78c8c298d620b75374e13080bd3fe) · [Execução da CI](https://github.com/IvoLucasLLJ/sistema-estacionamento-poo/actions/runs/45880813178)
+
 ## Abrir a demonstração acadêmica
 
 | Ambiente | Inicializador |
@@ -255,7 +261,7 @@ A referência foi apenas lida. SQLite e interface gráfica não fazem parte dest
 rodada. O Prompt Mestre não foi encontrado como arquivo no projeto; a adaptação
 segue os requisitos fornecidos e o código da Aula 09.
 
-## Validação
+## Validação histórica da versão 3 · 040792d
 
 Comando executado na versão 3:
 

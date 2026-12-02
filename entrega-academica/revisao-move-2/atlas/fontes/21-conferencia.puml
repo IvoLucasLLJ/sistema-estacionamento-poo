@@ -1,0 +1,39 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 15
+skinparam backgroundColor #FFFFFF
+skinparam classAttributeIconSize 0
+skinparam ClassBackgroundColor #F3F6F7
+skinparam ParticipantBackgroundColor #F3F6F7
+skinparam ArrowColor #384E59
+class BeneficiarioFicticio {
+ titular : str
+ numero : int
+}
+class AutorizacaoUso {
+ identificador : int
+ cliente_id : str
+ placa : str
+ grupo : str
+ beneficiario : str
+ conferencia : str
+ validade : date
+}
+class ContextoUso {
+ cliente_id
+ categoria
+ dia
+ vip
+ autorizacao(grupos)
+}
+class VagaProtegida {
+ restricao(contexto)
+}
+class Veiculo
+AutorizacaoUso --> "1" BeneficiarioFicticio : pessoa
+ContextoUso --> "0..*" AutorizacaoUso : autorizacoes
+ContextoUso --> "1" Veiculo : veiculo
+VagaProtegida ..> ContextoUso : consulta
+@enduml

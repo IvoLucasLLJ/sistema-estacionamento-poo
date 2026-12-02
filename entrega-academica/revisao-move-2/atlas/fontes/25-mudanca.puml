@@ -1,0 +1,26 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 15
+skinparam backgroundColor #FFFFFF
+skinparam classAttributeIconSize 0
+skinparam ClassBackgroundColor #F3F6F7
+skinparam ParticipantBackgroundColor #F3F6F7
+skinparam ArrowColor #384E59
+autonumber
+actor Titular
+participant "Rota pessoal" as R
+participant EstacionamentoService as S
+participant Estacionamento as E
+participant "categorias_cliente" as P
+Titular -> R : confirmar revisão da compra
+R -> S : mudar_categoria(cliente_id, origem, destino)
+S -> E : mudar_categoria(...)
+E -> E : buscar_cliente e conferir origem
+E -> P : preco_da_mudanca(origem, destino)
+P --> E : diferença positiva ou zero
+E -> E : instanciar classe de destino com o mesmo UUID
+E -> E : substituir cadastro e registrar mudanca_categoria
+S -> S : _persistir(ctrl)
+R --> Titular : histórico pessoal da compra
+@enduml

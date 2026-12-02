@@ -1,0 +1,29 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 15
+skinparam backgroundColor #FFFFFF
+skinparam classAttributeIconSize 0
+skinparam ClassBackgroundColor #F3F6F7
+skinparam ParticipantBackgroundColor #F3F6F7
+skinparam ArrowColor #384E59
+autonumber
+actor Gestão
+participant EstacionamentoService as S
+participant Estacionamento as E
+participant Vaga as V
+Gestão -> S : iniciar_estadia(..., expectativa_uso=...,\nbeneficiario_presente=...)
+S -> S : reler opções e comparar condições
+alt expectativa mudou
+S --> Gestão : erro de negócio
+else revisão atual
+S -> E : iniciar_estadia(...) via Controller
+E -> E : recuperar a autorização associada à reserva
+E -> V : validar_uso(contexto)
+E -> E : conferir presença no caso protegido
+E -> V : ocupar(veiculo, estadia=..., contexto=...)
+V -> V : limpar reserva e guardar ocupação
+E -> E : registrar entrada_cliente
+S -> S : _persistir(ctrl)
+end
+@enduml

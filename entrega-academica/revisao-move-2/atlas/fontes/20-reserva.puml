@@ -1,0 +1,27 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 15
+skinparam backgroundColor #FFFFFF
+skinparam classAttributeIconSize 0
+skinparam ClassBackgroundColor #F3F6F7
+skinparam ParticipantBackgroundColor #F3F6F7
+skinparam ArrowColor #384E59
+autonumber
+actor Titular
+participant EstacionamentoService as S
+participant Estacionamento as E
+participant Vaga as V
+Titular -> S : reservar_vaga(cliente_id, placa, vaga, vip=...)
+S -> E : reservar_vaga(...) via ctrl.estacionamento
+E -> E : verificar vínculo, ocupação e reserva por placa
+E -> V : validar_uso(contexto)
+E -> V : reservar(ReservaVaga, contexto=contexto)
+E -> E : registrar reserva_vaga
+S -> S : _persistir(ctrl)
+Titular -> S : cancelar_reserva(cliente_id, vaga, reserva_id)
+S -> E : cancelar_reserva(...)
+E -> V : cancelar_reserva(cliente_id, identificador)
+E -> E : registrar cancelamento
+S -> S : _persistir(ctrl)
+@enduml

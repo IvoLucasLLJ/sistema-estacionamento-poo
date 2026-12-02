@@ -1,0 +1,21 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 15
+skinparam backgroundColor #FFFFFF
+skinparam classAttributeIconSize 0
+skinparam ClassBackgroundColor #F3F6F7
+skinparam ParticipantBackgroundColor #F3F6F7
+skinparam ArrowColor #384E59
+state "Livre · comum" as L
+state "Reservada · VIP" as R
+state "Ocupada · VIP" as O
+[*] --> L
+L --> R : cliente VIP ou Mensalista / reserva.vip
+R --> L : cancelar reserva
+R --> O : entrada elegível / _vip_em_uso = True
+R --> R : elegibilidade perdida / entrada recusada
+O --> O : alteração de categoria do cadastro
+O --> L : saída / _vip_em_uso = False
+@enduml

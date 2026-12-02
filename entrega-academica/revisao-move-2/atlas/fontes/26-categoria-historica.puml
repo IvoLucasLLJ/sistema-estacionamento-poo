@@ -1,0 +1,29 @@
+@startuml
+!pragma layout smetana
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 15
+skinparam backgroundColor #FFFFFF
+skinparam classAttributeIconSize 0
+skinparam ClassBackgroundColor #F3F6F7
+skinparam ParticipantBackgroundColor #F3F6F7
+skinparam ArrowColor #384E59
+object "primeira : Estadia" as A {
+ categoria = comum
+}
+object "anterior : ClienteComum" as B {
+ identificador = u
+}
+object "segunda : Estadia" as C {
+ categoria = vip
+}
+object "atual : ClienteVIP" as D {
+ identificador = u
+}
+object "pátio : Estacionamento" as E
+A --> B : cliente
+C --> D : cliente
+E --> D : _clientes[u]
+note bottom of B : Uma hora de carro: R$ 10,00.
+note bottom of D : Uma hora de carro: R$ 5,00.
+@enduml
